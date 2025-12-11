@@ -6,18 +6,34 @@
 //
 
 import SwiftUI
-
+let columns = 7
+let rows = 6
 struct ContentView: View {
     var body: some View {
         VStack {
-            Image(systemName: "globe")
-                .imageScale(.large)
-                .foregroundStyle(.tint)
-            Text("Hello, world!")
+            Text("CONNECT FOUR")
+                .font(.largeTitle)
+                .bold()
+                .padding()
+            HStack(spacing: 6) {
+                        ForEach(0..<columns, id: \.self) { _ in
+                            VStack(spacing: 6) {
+                                ForEach(0..<rows, id: \.self) { _ in
+                                    Circle()
+                                        .foregroundColor(Color.gray.opacity(0.2))
+                                        .frame(width: 50, height: 50)
+                                        .overlay(
+                                            Circle()
+                                                .stroke(Color.black.opacity(0.3), lineWidth: 1)
+                                        )
+                                }
+                            }
+                        }
+                    }
+                }
         }
-        .padding()
     }
-}
+
 
 #Preview {
     ContentView()
