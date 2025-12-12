@@ -9,6 +9,9 @@ import SwiftUI
 let columns = 7
 let rows = 6
 struct ContentView: View {
+    @State var board = Array(
+           repeating: Array(repeating: 0, count: rows),
+           count: columns)
     var body: some View {
         VStack {
             Text("CONNECT FOUR")
@@ -16,7 +19,7 @@ struct ContentView: View {
                 .bold()
                 .padding()
             ZStack {
-                RoundedRectangle(cornerRadius: 10)
+                RoundedRectangle(cornerRadius: 15)
                     .fill(Color.blue)
                     .frame(width: 400, height: 400)
                     .shadow(radius: 5)
@@ -25,7 +28,7 @@ struct ContentView: View {
                         VStack(spacing: 6) {
                             ForEach(0..<rows, id: \.self) { _ in
                                 Circle()
-                                    .foregroundColor(Color.gray.opacity(0.2))
+                                    .foregroundColor(Color.white.opacity(0.2))
                                     .frame(width: 50, height: 50)
                                     .overlay(
                                         Circle()
@@ -37,9 +40,18 @@ struct ContentView: View {
                 }
             }
         }
+        .preferredColorScheme(.dark)
+    }
+func circleColor(col: Int, row: Int) -> Color {
+        if board[col][row] == 1 {
+            return .red
+        } else if board[col][row] == 2 {
+            return .yellow
+        } else {
+            return Color.white.opacity(0.2)
+        }
     }
 }
-
 #Preview {
     ContentView()
 }
