@@ -41,12 +41,24 @@ struct ContentView: View {
                                     )
                             }
                         }
+                        .onTapGesture {
+                            dropPiece(in: col)
+                        }
                     }
                 }
             }
         }
         .preferredColorScheme(.dark)
     }
+    func dropPiece(in column: Int) {
+           for row in 0..<rows {
+               if board[column][row] == 0 {
+                   board[column][row] = currentPlayer
+                   currentPlayer = currentPlayer == 1 ? 2 : 1
+                   break
+               }
+           }
+       }
 func circleColor(col: Int, row: Int) -> Color {
         if board[col][row] == 1 {
             return .red
