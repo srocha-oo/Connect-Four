@@ -12,23 +12,28 @@ struct ContentView: View {
     @State var board = Array(
            repeating: Array(repeating: 0, count: rows),
            count: columns)
+    @State var currentPlayer = 1   // 1 = Red, 2 = Yellow
     var body: some View {
         VStack {
             Text("CONNECT FOUR")
                 .font(.largeTitle)
                 .bold()
-                .padding()
+                .padding(5)
+            Text(currentPlayer == 1 ? "Red's Turn" : "Yellow's Turn")
+                            .font(.title2)
+                            .bold()
+                            .padding(.bottom, 10)
             ZStack {
                 RoundedRectangle(cornerRadius: 15)
                     .fill(Color.blue)
                     .frame(width: 400, height: 400)
                     .shadow(radius: 5)
                 HStack(spacing: 6) {
-                    ForEach(0..<columns, id: \.self) { _ in
+                    ForEach(0..<columns, id: \.self) { col in
                         VStack(spacing: 6) {
-                            ForEach(0..<rows, id: \.self) { _ in
+                            ForEach((0..<rows).reversed(), id: \.self) { row in
                                 Circle()
-                                    .foregroundColor(Color.white.opacity(0.2))
+                                    .foregroundColor(circleColor(col: col, row: row))
                                     .frame(width: 50, height: 50)
                                     .overlay(
                                         Circle()
